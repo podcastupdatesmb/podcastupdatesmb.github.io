@@ -1,0 +1,43 @@
+name: Trin 1 - test af Edda
+on:
+  workflow_dispatch:
+    inputs:
+      beams:
+        description: "num_beams (5 som på Mac'en)"
+        default: "5"
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Cache Edda
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: edda-v0.2-698f8d04
+      - name: Installer
+        run: |
+          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -q "transformers>=4.56" numpy requests imageio-ffmpeg
+      - name: Kør test
+        env:
+          BEAMS: ${{ inputs.beams }}
+        run: python test/test.py
+      - name: Kryptér udskriften (kun nøgle-ejeren kan læse den)
+        run: |
+          cd ud
+          openssl rand -out k.bin 32
+          openssl enc -aes-256-cbc -pbkdf2 -salt -in udskrift.json -out udskrift.enc -pass file:k.bin
+          openssl pkeyutl -encrypt -pubin -inkey ../test/modtager.pub -in k.bin -out k.enc
+          rm k.bin udskrift.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: krypteret-udskrift
+          path: ud/*.enc
+          retention-days: 1
