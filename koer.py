@@ -45,7 +45,7 @@ def transskriber(data, minutter):
     for e in nye:
         navn = f"{e['podcast']['navn']}: {e['mappe'].name}"
         brugt = (time.time() - t0) / 60
-        skøn = (e["varighed"] or 3600) / 60 * 1.9                 # målt: ca. 1,7 min pr. lydminut
+        skøn = (e["varighed"] or 3600) / 60 * 2.2                 # målt: 1,7-2,0 min pr. lydminut
         if brugt + skøn > minutter:
             print(f"Venter til næste kørsel (ikke tid nok): {navn}")
             continue
