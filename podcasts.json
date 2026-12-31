@@ -1,0 +1,36 @@
+{
+  "fra": "2026-11-23",
+  "podcasts": [
+    {"id": "millionaerklubben", "navn": "Millionærklubben", "kort": "MK",
+     "feed": "https://www.omnycontent.com/d/playlist/1283f5f4-2508-4981-a99f-acb500e64dcf/27dfeb66-f61a-4fcc-aa6d-ad0800b05139/dc61232c-7e07-438e-981a-ad0800b05142/podcast.rss"},
+    {"id": "store-penge", "navn": "Store Penge", "kort": "SP",
+     "feed": "https://www.omnycontent.com/d/playlist/87e48115-d0ce-4e9b-83f0-ae5b01244e0a/3fbe8edc-3bc4-464e-9bcf-b11100854baf/077d3658-064a-4a8d-8f3d-b11100854dff/podcast.rss"},
+    {"id": "boersen-braender", "navn": "Børsen brænder", "kort": "BB",
+     "feed": "https://www.omnycontent.com/d/playlist/414edbb4-4b91-4960-8650-ad4000dbc027/a9a80167-49ec-4598-9ec5-ad4800e693e3/33f428b7-2f95-4d9d-92a8-ad4800e693e8/podcast.rss"},
+    {"id": "boersen-investor", "navn": "Børsen investor", "kort": "BI",
+     "feed": "https://feed.pod.space/borseninvestor"}
+  ],
+  "spring_over": [
+    "26e56bd1-e126-4338-999f-b50b00974e54",
+    "774782eb-f00d-4bea-b991-b50b010515d0",
+    "e1b917d5-66b7-421d-89de-b50c00869c2d",
+    "451f9005-06f1-40cd-ac93-b50b009457bd",
+    "467e8f90-0cc9-417b-bd69-f9fec09c4d33"
+  ],
+  "regler": {
+    "episodetyper": ["trailer"],
+    "titelord": ["smagsprøve", "trailer", "teaser", "kun for abonnenter", "for abonnenter", "plus-afsnit", "premium"],
+    "min_minutter": 5
+  },
+  "rettelser": [
+    ["Antropic", "Anthropic"],
+    ["Antropics", "Anthropics"],
+    ["Amstrobic", "Anthropic"],
+    ["Amstrafik", "Anthropic", ["ipo", "børsnoteret", "børsnotering", "aktie", "aktien", "kurs", "kursen", "procent"]],
+    ["Nvideo", "Nvidia"],
+    ["Modern", "Moderna", ["aktie", "aktien", "aktier", "vaccine", "covid", "kurs", "kursen", "børsnotering", "steg", "faldt", "selskab"]],
+    ["DVD", "Nvidia", ["chip", "chips", "gaming", "ai", "aktie", "aktien"]],
+    ["Sielex Microsoft", "Silex Microsystems"],
+    ["Sielex", "Silex"]
+  ]
+}

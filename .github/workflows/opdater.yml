@@ -1,0 +1,73 @@
+name: Opdater
+# Trin 2: startes kun manuelt. Fast kørsel og Claude slås til i trin 3.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: opdater
+  cancel-in-progress: false
+
+jobs:
+  opdater:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    environment:
+      name: github-pages
+      url: ${{ steps.side.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Hent dataprojektet (privat)
+        uses: actions/checkout@v4
+        with:
+          repository: podcastupdatesmb/podcast-data
+          ssh-key: ${{ secrets.DATA_KEY }}
+          path: data
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Cache Edda
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: edda-v0.2-698f8d04
+
+      - name: Installer
+        run: |
+          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -q "transformers>=4.56" numpy requests imageio-ffmpeg
+          git -C data config user.name "podcast-robot"
+          git -C data config user.email "podcast-robot@users.noreply.github.com"
+
+      - name: Transskribér nye episoder
+        id: tr
+        continue-on-error: true
+        run: python koer.py transskriber data --minutter 300
+
+      - name: Mangler resumé
+        id: mangler
+        run: python koer.py mangler data
+
+      - name: Byg siden
+        run: python byg.py data site/index.html
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+      - name: Udgiv siden
+        id: side
+        uses: actions/deploy-pages@v4
+
+      - name: Meld fejl
+        if: steps.tr.outcome == 'failure'
+        run: |
+          echo "En eller flere episoder fejlede. De prøves igen ved næste kørsel."
+          exit 1

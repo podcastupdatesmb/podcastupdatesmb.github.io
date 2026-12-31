@@ -1,3 +1,6 @@
 ud/
+site/
+data/
 *.pem
 __pycache__/
+.DS_Store
